@@ -45,7 +45,7 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ steps.node.outputs.version }}
 
@@ -76,7 +76,7 @@ jobs:
       - name: Run containers under Docker
         run: echo "LOCALLY_CONTAINER_RUNTIME=docker" >> "$GITHUB_ENV"
 
-      - uses: locallybuild/setup-locally@dc4fb46b46af5deded2a7e8ce1b6da7c337240f0 # v1.2.0
+      - uses: locallybuild/setup-locally@24c8399f9f28cd3cfd1c6063e5c4ead19f3c8d05 # v1.3.0
         with:
           team-uuid: ${{ vars.LOCALLY_TEAM_UUID }}
           plugins: custom
@@ -107,5 +107,5 @@ jobs:
         working-directory: environments/locally
         run: locally run terraform destroy -auto-approve -input=false
 
-      - uses: locallybuild/setup-locally/teardown@dc4fb46b46af5deded2a7e8ce1b6da7c337240f0 # v1.2.0
+      - uses: locallybuild/setup-locally/teardown@24c8399f9f28cd3cfd1c6063e5c4ead19f3c8d05 # v1.3.0
         if: always()
